@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ramayan, in parts</title>
+<meta name="description" content="The full Ramayan from Valmiki's original, told one short episode at a time.">
+<meta property="og:title" content="Ramayan, in parts">
+<meta property="og:description" content="The full story from Valmiki's original, one short episode at a time. Start with Part 1.">
+<meta property="og:image" content="https://watchramayana.github.io/p/og.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#120c07">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Noto+Serif+Devanagari:wght@600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #120c07; --panel: #1c140c; --line: #3a2a18;
+    --gold: #ecc478; --cream: #fff6e6; --muted: #c9b79a;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--cream); }
+  body { font-family: "Cormorant Garamond", Georgia, serif; font-size: 19px; line-height: 1.45; -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 480px; margin: 0 auto; padding: 0 16px 48px; }
+  header { text-align: center; padding: 28px 0 18px; }
+  .deva { font-family: "Noto Serif Devanagari", serif; color: var(--gold); font-size: 40px; line-height: 1.1; }
+  h1 { font-size: 34px; font-weight: 700; margin: 6px 0 4px; letter-spacing: .2px; }
+  .sub { color: var(--muted); margin: 0; font-size: 18px; }
+
+  .player { position: relative; width: 100%; aspect-ratio: 9 / 16; max-height: 78vh; margin: 0 auto; background: #000; border-radius: 18px; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,.55); }
+  .player video { width: 100%; height: 100%; object-fit: cover; display: block; background: #000; }
+  .tap { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; background: linear-gradient(to bottom, rgba(0,0,0,.05), rgba(0,0,0,.45)); border: 0; color: var(--cream); cursor: pointer; font: inherit; }
+  .tap .circle { width: 84px; height: 84px; border-radius: 50%; background: rgba(18,12,7,.72); border: 1.5px solid var(--gold); display: flex; align-items: center; justify-content: center; }
+  .tap .circle svg { margin-left: 6px; }
+  .tap .lbl { font-family: "Cinzel", serif; font-size: 15px; letter-spacing: 2px; color: var(--gold); text-shadow: 0 2px 8px #000; }
+  .hidden { display: none !important; }
+  .bar { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(255,255,255,.15); }
+  .bar i { display: block; height: 100%; width: 0; background: var(--gold); }
+
+  .endcard { position: absolute; inset: 0; background: rgba(12,8,4,.86); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 28px; gap: 12px; }
+  .endcard .k { font-family: "Cinzel", serif; color: var(--gold); letter-spacing: 2px; font-size: 15px; }
+  .endcard .t { font-size: 30px; font-weight: 700; line-height: 1.15; }
+  .endcard .count { color: var(--muted); font-size: 17px; }
+
+  .now { display: flex; justify-content: space-between; align-items: baseline; margin: 14px 2px 6px; }
+  .now .k { font-family: "Cinzel", serif; color: var(--gold); font-size: 13px; letter-spacing: 2px; }
+  .now .t { font-size: 22px; font-weight: 700; }
+
+  h2 { font-family: "Cinzel", serif; font-weight: 600; color: var(--gold); font-size: 15px; letter-spacing: 2.5px; margin: 30px 2px 10px; }
+  .eps { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .ep { display: flex; gap: 12px; align-items: center; width: 100%; padding: 8px; border-radius: 14px; background: var(--panel); border: 1px solid var(--line); color: inherit; font: inherit; text-align: left; cursor: pointer; }
+  .ep[aria-current="true"] { border-color: var(--gold); }
+  .ep img { width: 54px; height: 96px; object-fit: cover; border-radius: 8px; flex: none; }
+  .ep .n { font-family: "Cinzel", serif; font-size: 12px; letter-spacing: 1.5px; color: var(--gold); }
+  .ep .tt { font-size: 21px; font-weight: 700; line-height: 1.15; }
+  .ep .d { font-size: 16px; color: var(--muted); }
+  .ep.soon { cursor: default; opacity: .6; }
+  .ep .tick { margin-left: auto; color: var(--gold); font-size: 20px; padding-right: 6px; }
+
+  .wl { margin-top: 30px; padding: 22px 18px; border-radius: 18px; background: linear-gradient(160deg, #2a1c0e, #160f08); border: 1px solid var(--line); text-align: center; }
+  .wl h3 { margin: 0 0 6px; font-size: 27px; line-height: 1.15; }
+  .wl p { margin: 0 0 14px; color: var(--muted); font-size: 18px; }
+  .wl form { display: flex; gap: 8px; }
+  .wl input { flex: 1; min-width: 0; padding: 13px 14px; border-radius: 12px; border: 1px solid var(--line); background: #0d0905; color: var(--cream); font: 18px "Cormorant Garamond", serif; }
+  .wl input:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
+  .wl button { padding: 13px 16px; border-radius: 12px; border: 0; background: var(--gold); color: #1a1008; font: 700 17px "Cormorant Garamond", serif; cursor: pointer; white-space: nowrap; }
+  .wl button:disabled { opacity: .6; cursor: default; }
+  .wl .msg { min-height: 22px; margin-top: 10px; font-size: 17px; color: var(--gold); }
+  .wl .fine { margin-top: 6px; font-size: 14px; color: #8f7f66; }
+
+  footer { margin-top: 30px; text-align: center; color: #8f7f66; font-size: 15px; }
+  footer a { color: var(--gold); text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="deva" lang="sa">रामायण</div>
+    <h1>Ramayan, in parts</h1>
+    <p class="sub">The full story from Valmiki’s original, one short episode at a time.</p>
+  </header>
+
+  <div class="player" id="player">
+    <video id="vid" playsinline preload="metadata"></video>
+    <button class="tap" id="tap" type="button" aria-label="Play">
+      <span class="circle"><svg width="30" height="34" viewBox="0 0 30 34" aria-hidden="true"><path d="M0 0 L30 17 L0 34 Z" fill="#ecc478"/></svg></span>
+      <span class="lbl" id="tapLbl">TAP TO WATCH · SOUND ON</span>
+    </button>
+    <div class="endcard hidden" id="endcard">
+      <div class="k">YOU’RE ALL CAUGHT UP</div>
+      <div class="t">Part 4 is coming soon</div>
+      <div class="count">There are dozens of parts to come. Get the app when it launches:</div>
+      <form class="wlform" data-src="endcard" style="display:flex;gap:8px;width:100%;max-width:340px">
+        <input type="email" name="email" required placeholder="Your email" autocomplete="email" style="flex:1;min-width:0;padding:12px;border-radius:12px;border:1px solid #3a2a18;background:#0d0905;color:#fff6e6;font:17px 'Cormorant Garamond',serif">
+        <button type="submit" style="padding:12px 14px;border-radius:12px;border:0;background:#ecc478;color:#1a1008;font:700 16px 'Cormorant Garamond',serif">Notify me</button>
+      </form>
+      <div class="msg" style="min-height:20px;color:#ecc478;font-size:16px"></div>
+      <button type="button" id="replay" style="margin-top:6px;background:none;border:0;color:#c9b79a;font:16px 'Cormorant Garamond',serif;text-decoration:underline;cursor:pointer">Watch from Part 1 again</button>
+    </div>
+    <div class="bar"><i id="bar"></i></div>
+  </div>
+
+  <div class="now"><span class="k" id="nowK">PART 1</span><span class="t" id="nowT"></span></div>
+
+  <h2>EPISODES</h2>
+  <ul class="eps" id="eps"></ul>
+
+  <section class="wl" id="waitlist">
+    <h3>Want the whole Ramayan as an app?</h3>
+    <p>We’re building an app with every part of the Ramayan, and the Mahabharat next. Join the early list.</p>
+    <form class="wlform" data-src="section">
+      <input type="email" name="email" required placeholder="Your email" autocomplete="email" aria-label="Email address">
+      <button type="submit">Get early access</button>
+    </form>
+    <div class="msg" role="status"></div>
+    <div class="fine">We’ll only email you about the app. No spam.</div>
+  </section>
+
+  <footer>
+    New parts on Instagram: <a href="https://www.instagram.com/watchramayana/" rel="noopener">@watchramayana</a><br>
+    Illustrations and narration are made with AI, from Valmiki’s Sanskrit text.
+  </footer>
+</div>
+
+<script>
+(() => {
+  const SB_URL = "https://jhwhcjvdnmtyyglttyup.supabase.co/rest/v1";
+  const SB_KEY = "sb_publishable_gnSST708FQN1lzPj-3WfxA_fZE3boJr";
+
+  const EPISODES = [
+    { n: 1, title: "The First Verse", src: "v/part1.mp4", poster: "p/part1.jpg", dur: "1:22" },
+    { n: 2, title: "The Boon With a Loophole", src: "v/part2.mp4", poster: "p/part2.jpg", dur: "1:12" },
+    { n: 3, title: "Four Princes", src: "v/part3.mp4", poster: "p/part3.jpg", dur: "1:15" },
+  ];
+  const SOON = [
+    { n: 4, title: "The Sage Who Came for Rama" },
+    { n: 5, title: "Coming soon" },
+  ];
+
+  // ---- tracking (insert-only; failures are ignored) ----
+  const params = new URLSearchParams(location.search);
+  const source = (params.get("src") || params.get("utm_source") || (document.referrer ? new URL(document.referrer).hostname : "direct")).slice(0, 64);
+  let sid;
+  try { sid = sessionStorage.getItem("rw_sid"); } catch (e) {}
+  if (!sid) {
+    sid = (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2) + Date.now());
+    try { sessionStorage.setItem("rw_sid", sid); } catch (e) {}
+  }
+  const sent = new Set();
+  function track(event, episode = 0, once = true) {
+    const key = event + ":" + episode;
+    if (once && sent.has(key)) return;
+    sent.add(key);
+    fetch(SB_URL + "/ramayan_events", {
+      method: "POST", keepalive: true,
+      headers: { apikey: SB_KEY, "Content-Type": "application/json", Prefer: "return=minimal" },
+      body: JSON.stringify({ session_id: sid, event, episode, source }),
+    }).catch(() => {});
+  }
+  track("page_view", 0);
+
+  // ---- player ----
+  const vid = document.getElementById("vid");
+  const tap = document.getElementById("tap");
+  const tapLbl = document.getElementById("tapLbl");
+  const bar = document.getElementById("bar");
+  const endcard = document.getElementById("endcard");
+  const nowK = document.getElementById("nowK");
+  const nowT = document.getElementById("nowT");
+  const list = document.getElementById("eps");
+  let cur = 0;
+  let started = false;
+
+  function renderList() {
+    list.textContent = "";
+    EPISODES.forEach((ep, i) => {
+      const li = document.createElement("li");
+      const b = document.createElement("button");
+      b.className = "ep"; b.type = "button";
+      b.setAttribute("aria-current", i === cur ? "true" : "false");
+      b.innerHTML = '<img alt="" loading="lazy"><div><div class="n"></div><div class="tt"></div><div class="d"></div></div><span class="tick"></span>';
+      b.querySelector("img").src = ep.poster;
+      b.querySelector(".n").textContent = "PART " + ep.n;
+      b.querySelector(".tt").textContent = ep.title;
+      b.querySelector(".d").textContent = ep.dur;
+      b.querySelector(".tick").textContent = i === cur && started ? "▶" : "";
+      b.addEventListener("click", () => { load(i); play(); window.scrollTo({ top: 0, behavior: "smooth" }); });
+      li.appendChild(b); list.appendChild(li);
+    });
+    SOON.forEach((ep) => {
+      const li = document.createElement("li");
+      const d = document.createElement("div");
+      d.className = "ep soon";
+      d.innerHTML = '<img alt=""><div><div class="n"></div><div class="tt"></div><div class="d">Coming soon</div></div>';
+      d.querySelector("img").src = "p/soon.jpg";
+      d.querySelector(".n").textContent = "PART " + ep.n;
+      d.querySelector(".tt").textContent = ep.title;
+      li.appendChild(d); list.appendChild(li);
+    });
+  }
+
+  function load(i) {
+    cur = i;
+    const ep = EPISODES[i];
+    vid.src = ep.src;
+    vid.poster = ep.poster;
+    nowK.textContent = "PART " + ep.n;
+    nowT.textContent = ep.title;
+    bar.style.width = "0";
+    endcard.classList.add("hidden");
+    renderList();
+  }
+
+  function play() {
+    vid.muted = false;
+    const p = vid.play();
+    if (p && p.catch) p.catch(() => { tap.classList.remove("hidden"); });
+  }
+
+  tap.addEventListener("click", play);
+  vid.addEventListener("click", () => { if (vid.paused) play(); else vid.pause(); });
+  vid.addEventListener("play", () => {
+    started = true;
+    tap.classList.add("hidden");
+    track("play", EPISODES[cur].n);
+    renderList();
+  });
+  vid.addEventListener("pause", () => {
+    if (!vid.ended) { tapLbl.textContent = "TAP TO CONTINUE"; tap.classList.remove("hidden"); }
+  });
+  vid.addEventListener("timeupdate", () => {
+    if (!vid.duration) return;
+    const f = vid.currentTime / vid.duration;
+    bar.style.width = (f * 100).toFixed(1) + "%";
+    const n = EPISODES[cur].n;
+    if (f >= 0.25) track("progress_25", n);
+    if (f >= 0.5) track("progress_50", n);
+    if (f >= 0.75) track("progress_75", n);
+  });
+  vid.addEventListener("ended", () => {
+    track("complete", EPISODES[cur].n);
+    if (cur + 1 < EPISODES.length) {
+      track("next", EPISODES[cur + 1].n);
+      load(cur + 1);
+      play();
+    } else {
+      endcard.classList.remove("hidden");
+      track("waitlist_open", EPISODES[cur].n);
+    }
+  });
+  document.getElementById("replay").addEventListener("click", () => { load(0); play(); });
+
+  // ---- waitlist ----
+  document.querySelectorAll(".wlform").forEach((form) => {
+    const msg = form.nextElementSibling;
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = form.email.value.trim();
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { msg.textContent = "Please enter a valid email."; return; }
+      const btn = form.querySelector("button");
+      btn.disabled = true;
+      msg.textContent = "Adding you…";
+      try {
+        const r = await fetch(SB_URL + "/ramayan_waitlist", {
+          method: "POST",
+          headers: { apikey: SB_KEY, "Content-Type": "application/json", Prefer: "return=minimal" },
+          body: JSON.stringify({ email, source: (form.dataset.src + ":" + source).slice(0, 64) }),
+        });
+        if (r.ok || r.status === 409) {
+          msg.textContent = "You’re on the list. Thank you!";
+          form.reset();
+          track("waitlist_submit", EPISODES[cur].n, false);
+        } else {
+          msg.textContent = "Something went wrong. Please try again.";
+          btn.disabled = false;
+        }
+      } catch (err) {
+        msg.textContent = "Couldn’t connect. Please try again.";
+        btn.disabled = false;
+      }
+    });
+  });
+
+  load(0);
+})();
+</script>
+</body>
+</html>
