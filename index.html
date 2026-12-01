@@ -89,7 +89,7 @@
     </button>
     <div class="endcard hidden" id="endcard">
       <div class="k">YOU’RE ALL CAUGHT UP</div>
-      <div class="t">Part 4 is coming soon</div>
+      <div class="t" id="nextSoon">Part 6 is coming soon</div>
       <div class="count">There are dozens of parts to come. Get the app when it launches:</div>
       <form class="wlform" data-src="endcard" style="display:flex;gap:8px;width:100%;max-width:340px">
         <input type="email" name="email" required placeholder="Your email" autocomplete="email" style="flex:1;min-width:0;padding:12px;border-radius:12px;border:1px solid #3a2a18;background:#0d0905;color:#fff6e6;font:17px 'Cormorant Garamond',serif">
@@ -132,11 +132,14 @@
     { n: 1, title: "The First Verse", src: "v/part1.mp4", poster: "p/part1.jpg", dur: "1:22" },
     { n: 2, title: "The Boon With a Loophole", src: "v/part2.mp4", poster: "p/part2.jpg", dur: "1:12" },
     { n: 3, title: "Four Princes", src: "v/part3.mp4", poster: "p/part3.jpg", dur: "1:15" },
+    { n: 4, title: "The Sage Who Asked for Rama", src: "v/part4.mp4", poster: "p/part4.jpg", dur: "1:15" },
+    { n: 5, title: "Tataka", src: "v/part5.mp4", poster: "p/part5.jpg", dur: "1:02" },
   ];
   const SOON = [
-    { n: 4, title: "The Sage Who Came for Rama" },
-    { n: 5, title: "Coming soon" },
+    { n: 6, title: "Six Nights Without Sleep" },
+    { n: 7, title: "The Woman No One Could See" },
   ];
+  document.getElementById("nextSoon").textContent = "Part " + SOON[0].n + " is coming soon";
 
   // ---- tracking (insert-only; failures are ignored) ----
   const params = new URLSearchParams(location.search);
